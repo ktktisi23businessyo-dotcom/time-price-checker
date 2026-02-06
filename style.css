@@ -1,0 +1,427 @@
+/* ============================================
+   固定費マネージャー - style.css
+   シンプルで清潔感のあるデザイン
+   ============================================ */
+
+/* --------------------------------------------
+   CSS変数（カラーパレット）
+   -------------------------------------------- */
+:root {
+  /* ベースカラー */
+  --color-bg: #fafbfc;
+  --color-surface: #ffffff;
+  --color-border: #e1e4e8;
+  --color-border-light: #f0f2f5;
+  
+  /* テキストカラー */
+  --color-text: #24292e;
+  --color-text-secondary: #586069;
+  --color-text-muted: #959da5;
+  
+  /* アクセントカラー */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-success: #059669;
+  
+  /* コストカードカラー */
+  --color-monthly: #1e40af;
+  --color-daily: #047857;
+  --color-hourly: #b45309;
+  --color-minute: #7c3aed;
+  
+  /* その他 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+
+/* --------------------------------------------
+   リセット & ベース
+   -------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "BIZ UDPGothic",
+    "Meiryo",
+    sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+/* --------------------------------------------
+   レイアウト
+   -------------------------------------------- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* --------------------------------------------
+   ヘッダー
+   -------------------------------------------- */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------
+   セクション共通
+   -------------------------------------------- */
+section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+/* --------------------------------------------
+   エラーメッセージ
+   -------------------------------------------- */
+.error-message {
+  display: none;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--color-danger);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+/* --------------------------------------------
+   フォーム
+   -------------------------------------------- */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.form-group input,
+.form-group select {
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23586069' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.625rem;
+}
+
+/* --------------------------------------------
+   ボタン
+   -------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.375rem;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-border-light);
+}
+
+.btn-edit {
+  background-color: transparent;
+  color: var(--color-primary);
+  padding: 0 0.75rem;
+  height: 1.875rem;
+  font-size: 0.8125rem;
+}
+
+.btn-edit:hover {
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: var(--color-danger);
+  padding: 0 0.75rem;
+  height: 1.875rem;
+  font-size: 0.8125rem;
+}
+
+.btn-delete:hover {
+  background-color: rgba(220, 38, 38, 0.08);
+}
+
+/* --------------------------------------------
+   コストサマリー
+   -------------------------------------------- */
+.cost-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cost-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-light);
+}
+
+.cost-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.375rem;
+}
+
+.cost-value {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+.cost-card.monthly .cost-value {
+  color: var(--color-monthly);
+}
+
+.cost-card.daily .cost-value {
+  color: var(--color-daily);
+}
+
+.cost-card.hourly .cost-value {
+  color: var(--color-hourly);
+}
+
+.cost-card.minute .cost-value {
+  color: var(--color-minute);
+}
+
+.calculation-basis {
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border-light);
+}
+
+.basis-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.calculation-basis p:last-child {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+/* --------------------------------------------
+   テーブル
+   -------------------------------------------- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+#cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+#cost-table thead {
+  background-color: var(--color-bg);
+}
+
+#cost-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#cost-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text);
+}
+
+#cost-table tbody tr:hover {
+  background-color: var(--color-bg);
+}
+
+#cost-table .amount-cell {
+  font-weight: 500;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+
+#cost-table .action-cell {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 2rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* --------------------------------------------
+   フッター
+   -------------------------------------------- */
+footer {
+  text-align: center;
+  padding-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------
+   レスポンシブ（タブレット以下の調整）
+   -------------------------------------------- */
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cost-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cost-cards {
+    grid-template-columns: 1fr;
+  }
+}

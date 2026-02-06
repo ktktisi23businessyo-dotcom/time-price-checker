@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>時間の値段チェッカー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>時間の値段チェッカー</h1>
+      <p class="subtitle">固定費を時間単位で可視化して、時間の大切さを実感する</p>
+    </header>
+
+    <!-- エラーメッセージ領域 -->
+    <div id="error-message" class="error-message" role="alert"></div>
+
+    <!-- 入力フォーム -->
+    <section class="form-section">
+      <h2>固定費を登録</h2>
+      <form id="cost-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">カテゴリ</label>
+            <select id="category" name="category" required>
+              <option value="">選択してください</option>
+              <option value="住居">住居</option>
+              <option value="通信">通信</option>
+              <option value="保険">保険</option>
+              <option value="サブスク">サブスク</option>
+              <option value="光熱費">光熱費</option>
+              <option value="交通">交通</option>
+              <option value="教育">教育</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-name">
+              項目名 <span id="item-name-hint" class="hint">（任意）</span>
+            </label>
+            <!-- ★ここ：required を外す -->
+            <input type="text" id="item-name" name="itemName" placeholder="例: Netflix">
+          </div>
+
+          <!-- ★追加：月額/年額 -->
+          <div class="form-group">
+            <label for="period">支払い周期</label>
+            <select id="period" name="period" required>
+              <option value="monthly">月額</option>
+              <option value="yearly">年額</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <!-- ★ラベルを「月額金額」→「金額」に変更 -->
+            <label for="amount">金額（円）</label>
+            <input type="number" id="amount" name="amount" placeholder="例: 1490" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label for="memo">メモ</label>
+            <input type="text" id="memo" name="memo" placeholder="例: スタンダードプラン">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">追加</button>
+          <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">キャンセル</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 時間コスト表示エリア -->
+    <section class="cost-summary-section">
+      <h2>コストサマリー</h2>
+      <div class="cost-cards">
+        <div class="cost-card monthly">
+          <span class="cost-label">月額合計</span>
+          <span class="cost-value" id="monthly-total">¥0</span>
+        </div>
+        <div class="cost-card daily">
+          <span class="cost-label">1日あたり</span>
+          <span class="cost-value" id="daily-cost">¥0</span>
+        </div>
+        <div class="cost-card hourly">
+          <span class="cost-label">1時間あたり</span>
+          <span class="cost-value" id="hourly-cost">¥0</span>
+        </div>
+        <div class="cost-card minute">
+          <span class="cost-label">1分あたり</span>
+          <span class="cost-value" id="minute-cost">¥0</span>
+        </div>
+      </div>
+      <div class="calculation-basis" id="calculation-basis">
+        <p class="basis-title">計算根拠</p>
+        <p id="basis-detail">固定費が登録されると、ここに計算根拠が表示されます。</p>
+      </div>
+    </section>
+
+    <!-- 一覧表示エリア -->
+    <section class="list-section">
+      <h2>登録済み固定費</h2>
+      <div class="table-wrapper">
+        <table id="cost-table">
+          <thead>
+            <tr>
+              <th>カテゴリ</th>
+              <th>項目名</th>
+              <th>月額換算</th>
+              <th>メモ</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="cost-list">
+            <!-- JavaScriptで動的に描画 -->
+          </tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty-message">固定費が登録されていません。上のフォームから追加してください。</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 時間の値段チェッカー</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
